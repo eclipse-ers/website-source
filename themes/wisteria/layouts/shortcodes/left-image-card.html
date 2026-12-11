@@ -5,13 +5,16 @@
 {{ $learnMoreLink := or (.Get "learn-more") "" }}
 {{ $alt := or (.Get "alt") (.Get "headline") }}
 
-<div class="image-card">
-  <div class="image-card-image">
+<div class="image-card reveal reveal-fade">
+  <svg class="card-border" aria-hidden="true">
+    <rect x="1" y="1" width="100%" height="100%" rx="24" ry="24" pathLength="100"></rect>
+  </svg>
+  <div class="image-card-image reveal reveal-left">
 
     {{ if eq $style "none" }}
-      <img src="{{ $image }}" alt="{{ $alt }}" class="img-responsive">
+      <img src="{{ $image }}" loading="lazy" decoding="async" alt="{{ $alt }}" class="img-responsive">
     {{ else if eq $style "shadow" }}
-      <img src="{{ $image }}" alt="{{ $alt }}" class="img-responsive img-shadow">
+      <img src="{{ $image }}" loading="lazy" decoding="async" alt="{{ $alt }}" class="img-responsive img-shadow">
     {{ else if eq $style "banner" }}
       {{ if len $learnMoreLink }}<a href="{{ $learnMoreLink | absURL }}" style="text-decoration: none;" aria-hidden="true" tabindex="-1">{{ end }}
       <div class="image-card-dark-image img-responsive" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url({{ $image | absURL }});">
@@ -23,7 +26,7 @@
     {{end}}
 
   </div>
-  <div class="image-card-content">
+  <div class="image-card-content reveal reveal-right">
       {{ if not (eq $style "banner") }}
       <h3>{{ $headline }}</h3>
       {{end}}

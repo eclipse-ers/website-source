@@ -1,0 +1,60 @@
+/*
+ * Scroll reveal animations (driven by js/reveal.js).
+ * Only active when <html> has "reveal-enabled", so content is never
+ * hidden for users without JavaScript or who prefer reduced motion.
+ */
+:root {
+  --reveal-duration: 0.9s;
+  --reveal-distance: 60px;
+  --reveal-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal-enabled .reveal {
+  opacity: 0;
+  transform: translateY(calc(var(--reveal-distance) * 0.66)) scale(0.97);
+  transition:
+    opacity var(--reveal-duration) ease-out,
+    transform var(--reveal-duration) var(--reveal-easing);
+  will-change: opacity, transform;
+}
+
+/* Images slide in from the side of the card they sit on */
+.reveal-enabled .reveal-left {
+  transform: translateX(calc(var(--reveal-distance) * -1)) scale(0.97);
+}
+
+.reveal-enabled .reveal-right {
+  transform: translateX(var(--reveal-distance)) scale(0.97);
+}
+
+/* Whole-card reveals fade in place; the border draws itself (see card.css) */
+.reveal-enabled .reveal-fade {
+  transform: none;
+}
+
+.reveal-enabled .reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Show everything when printing, including cards never scrolled into view */
+@media print {
+  .reveal-enabled .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .reveal-enabled .image-card .card-border rect {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-enabled .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
