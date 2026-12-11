@@ -1,0 +1,4 @@
+# Site-level overrides of the theme's translation strings.
+
+[footer-copyright-text]
+  other = "Eclipse Readability Studio, Eclipse, and Eclipse Foundation are trademarks of the Eclipse Foundation.<br>Copyright &copy; Eclipse Foundation AISBL. All Rights Reserved."

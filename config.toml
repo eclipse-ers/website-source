@@ -24,6 +24,7 @@ pluralizeListTitles = false
   logo = "images/app-logo.png"
   favicon = "images/app-logo.png"
   share_img = "images/flesch-chart.png"
+  banner_image = "images/banner.jpg"
 # js = ""
 # styles = ""
 # logo_width = ""

@@ -1,2 +1,7 @@
-<li class="navbar-item"><a class="navbar-link" href="{{ "download" | absURL }}">Download</a></li>
-<li class="navbar-item"><a class="navbar-link" href="{{ "contact" | absURL }}">Contact</a></li>
+{{/*
+  Default navbar links, built from the site's [[menu.main]] entries.
+  A site can replace this entirely with its own layouts/partials/main-menu-bar.html.
+*/}}
+{{ range .Site.Menus.main }}
+<li class="navbar-item"><a class="navbar-link" data-item="{{ .Name }}" href="{{ .URL | absURL }}">{{ .Name }}</a></li>
+{{ end }}

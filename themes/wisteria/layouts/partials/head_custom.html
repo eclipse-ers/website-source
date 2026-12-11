@@ -26,3 +26,10 @@
 <link rel="stylesheet" href="{{ "css/reveal.css" | absURL }}">
 <script type="text/javascript" src="{{ "js/reveal.js" | absURL }}"></script>
 <script type="text/javascript" src="{{ "js/carousel.js" | absURL }}"></script>
+
+{{/* Optional site banner behind the page header: set Params.banner_image in the site config */}}
+{{ with .Site.Params.banner_image }}
+<style>
+  .featured-jumbotron { background-image: url({{ . | absURL }}); }
+</style>
+{{ end }}

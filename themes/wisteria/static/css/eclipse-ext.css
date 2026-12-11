@@ -1,7 +1,3 @@
-.featured-jumbotron{
-    background-image:url(../images/banner.jpg)
-}
-
 .featured-jumbotron h1 {
     font-weight: 500 !important;
 }
@@ -71,9 +67,4 @@ body .container {
 
 .footer-end-social-container {
     display: none !important;
-}
-
-#copyright-text::before {
-    content: "Eclipse Readability Studio, Eclipse, and Eclipse Foundation are trademarks of the Eclipse Foundation. \A";
-    white-space: pre; /* or pre-wrap */
 }
