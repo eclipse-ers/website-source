@@ -36,11 +36,18 @@
 }
 
 body {
-    font-family: "Inter", sans-serif !important;
+    font-family: "Quicksand", "Inter", sans-serif !important;
+    color: #222;
+    font-size: 16px;
 }
 
 h1, h2, h3, h4, h5, h6 {
     font-family: "Quicksand", sans-serif !important;
+}
+
+/* Base theme ships headings at font-weight 300 (light); make h3 bold */
+h3 {
+    font-weight: 700;
 }
 
 body .container {
