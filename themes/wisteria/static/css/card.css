@@ -142,6 +142,10 @@
   border-radius: 0 0 8px 8px;
 }
 
+.download-links li:only-child a {
+  border-radius: 8px;
+}
+
 .download-links li:not(:last-child) a {
   border-bottom: none;
 }
