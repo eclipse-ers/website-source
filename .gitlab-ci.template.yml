@@ -20,7 +20,7 @@ variables:
   GIT_SUBMODULE_STRATEGY: recursive
   GIT_SUBMODULE_FORCE_HTTPS: "true"
   HUGO_ENV: production
-  CI_IMAGE_HUGO: eclipsecbi/hugo_extended:0.110.0
+  CI_IMAGE_HUGO: eclipsefdn/hugo-node:h0.144.2-n22.14.0
 
 build-hugo:
   image: $CI_IMAGE_HUGO
